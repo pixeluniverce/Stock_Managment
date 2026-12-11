@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Stock Book</title>
+<title>My Stock Book</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f1efec"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stock Book"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{const u=JSON.parse(localStorage.getItem('sb-ui')||'{}'),h=document.documentElement;h.dataset.pal=u.pal||'brick';h.dataset.theme=(u.mode==='dark'||((u.mode||'auto')==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <style>
 :root{--bg:#f1efec;--sf:#fff;--tx:#232120;--mu:#6b6560;--ln:#dcd7d1;--ac:#a63d2a;--ac2:#fff;--ok:#2f6b4f;--wn:#b4551c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a19;--sf:#2a2726;--tx:#efebe6;--mu:#a29a92;--ln:#413d3a;--ac:#e0735e;--ac2:#1c1a19;--ok:#6cc39a;--wn:#f0a064}}
@@ -38,10 +39,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px}
 .br{border:0;border-radius:5px;padding:7px 3px;font-size:19px;font-weight:700;line-height:1.1;background:var(--ok);color:var(--bg)}
 .br small{display:block;font-size:10.5px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.br.low{background:var(--wn)}.br.zero{background:var(--ln);color:var(--mu)}.br.neg{background:var(--ac)}
+.br.low{background:var(--wn)}.br.zero{background:var(--ln);color:var(--mu)}.br.neg{background:var(--bad)}
 .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .tp{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.tp span{width:42%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tp div{height:14px;border-radius:3px;background:var(--wn)}.tp b{font-size:14px}
-.row.neg{border-left-color:var(--ac)}.q.neg{color:var(--ac)}
+.row.neg{border-left-color:var(--bad)}.q.neg{color:var(--bad)}
 .ch{display:flex;align-items:center;justify-content:space-between}.ch h3{margin:0}.ch button{width:40px}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}.cg em{font-style:normal;font-size:12px;color:var(--mu);text-align:center}
 .cd{padding:4px 1px;min-height:52px;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.15;border-radius:6px}
@@ -56,10 +57,26 @@ button{touch-action:manipulation;min-height:40px}
 .fabs{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;padding:0 12px;pointer-events:none;z-index:5}
 .fabs button{pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.3);border-radius:24px;padding:12px 16px}
 .er{display:grid;grid-template-columns:1fr 84px 40px;gap:6px;margin-bottom:6px}.er button{padding:0}
+
+:root{--bad:#b3261e}:root[data-theme="dark"]{--bad:#ff8a80}
+:root[data-pal="ocean"][data-theme="light"]{--bg:#edf3f7;--ln:#d2dde4;--ac:#0b6e99}:root[data-pal="ocean"][data-theme="dark"]{--bg:#12181c;--sf:#1c252b;--ln:#33424c;--ac:#5bb8e0}
+:root[data-pal="forest"][data-theme="light"]{--bg:#edf2ec;--ln:#d3ddd1;--ac:#2f7d4f}:root[data-pal="forest"][data-theme="dark"]{--bg:#141a16;--sf:#1e2721;--ln:#34443a;--ac:#6cc39a}
+:root[data-pal="violet"][data-theme="light"]{--bg:#f3f0f8;--ln:#dcd5ea;--ac:#6d4bc3}:root[data-pal="violet"][data-theme="dark"]{--bg:#18151e;--sf:#241f2e;--ln:#3d3550;--ac:#b196f2}
+:root[data-pal="sunset"][data-theme="light"]{--bg:#f8f1e8;--ln:#e6d8c6;--ac:#c2610c}:root[data-pal="sunset"][data-theme="dark"]{--bg:#1c1713;--sf:#29221b;--ln:#473b2e;--ac:#f0a064}
+:root[data-pal="slate"][data-theme="light"]{--bg:#eef2f6;--ln:#d5dce4;--ac:#334155}:root[data-pal="slate"][data-theme="dark"]{--bg:#0f1520;--sf:#192231;--ln:#2f3b50;--ac:#94a3b8}
+.hd{display:flex;align-items:center;gap:10px}.lg2{width:40px;height:40px;border-radius:12px;background:var(--ac);color:var(--ac2);display:grid;place-items:center;font-size:22px}#gear{width:42px;height:42px;padding:0;border-radius:12px;font-size:20px}
+.sum button{flex:1;display:block;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.07)}.sum em{display:block;font-style:normal;font-size:12px;color:var(--ac);margin-top:2px;font-weight:600}.sum b{font-size:21px}
+.card{box-shadow:0 1px 3px rgba(0,0,0,.06)}.row{border-radius:12px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:6px}.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ph{display:flex;justify-content:space-between;align-items:center}.ph h2{margin:0;font-size:20px}.ph small{color:var(--mu);font-weight:400}.ph button{width:40px;padding:0}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pal button{display:flex;align-items:center;gap:8px;padding:10px}.pal i{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none}.pal .on{border:2px solid var(--ac)}
+@media(max-width:759px){.w{padding-bottom:150px}.fabs{bottom:calc(74px + env(safe-area-inset-bottom,0px))}#toast{bottom:150px}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.tabs button{flex-direction:column;gap:2px;border:0;background:none;font-size:11px;color:var(--mu);padding:4px 0;min-height:50px}.tabs .on{background:none;color:var(--ac)}.tabs svg{width:23px;height:23px}}
 </style></head><body><div class="w">
-<h1>My Stock Book</h1><p class="sub" id="bk"></p><p class="sub" id="sy" style="margin-top:-10px"></p>
-<div class="sum"><div><b id="s1">0</b><span>Products</span></div><div><b id="s2">0</b><span>Low or empty</span></div><div><b id="s3">0</b><span>Stock value (buy)</span></div></div>
-<div class="tabs"><button id="td" class="on">Dashboard</button><button id="ts">Stock</button><button id="th">History</button><button id="tp">Parties</button></div>
+<div class="hd"><div class="lg2">▦</div><h1 style="flex:1">My Stock Book</h1><button id="gear" aria-label="Theme and app settings">⚙</button></div><p class="sub" id="bk"></p><p class="sub" id="sy" style="margin-top:-10px"></p>
+<div class="sum"><button data-k="p"><b id="s1">0</b><span>Products</span><em>View list ›</em></button><button data-k="l"><b id="s2">0</b><span>Low or empty</span><em>View list ›</em></button><button data-k="v"><b id="s3">0</b><span>Stock value (buy)</span><em>View list ›</em></button></div>
+<div class="tabs"><button id="td" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></button><button id="ts"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Stock</span></button><button id="th"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button><button id="tp"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg><span>Parties</span></button></div>
 <div id="dash"></div><div class="bar" id="bar"><input id="q" type="search" placeholder="Search name or code"><select id="fl" style="width:auto"><option value="">All</option><option value="low">Low or empty</option></select></div>
 <div id="list"></div>
 <div class="tools"><button id="bImp">Import CSV</button><button id="bExp">Export CSV</button><button id="bBk">Back up</button><button id="bRs">Restore</button><button id="bTx">Export history</button></div>
@@ -104,7 +121,7 @@ const bars=days.map((d,i)=>{const x=i*20+2,a=(I[d]||0)/mx*68,b=(O[d]||0)/mx*68;r
 const nm={};D.p.forEach(p=>nm[p.pid]=p.name);const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,5),tmx=top.length?top[0][1]:1;
 const need=D.p.filter(p=>status(p)!=='ok').sort((a,b)=>stock(a.pid)-stock(b.pid)).slice(0,6);
 $('dash').innerHTML=cal()+`<div class="card"><h3>Your yard at a glance</h3><p>Each brick is a product with its stock. Tap one to update it.</p><div class="wall">${wall||'<div class="empty">Add your first product.</div>'}</div>
-<div class="lg"><span><i style="background:var(--ok)"></i>In stock ${st.ok}</span><span><i style="background:var(--wn)"></i>Low ${st.low}</span><span><i style="background:var(--ln)"></i>Empty ${st.zero}</span><span><i style="background:var(--ac)"></i>Below zero ${st.neg}</span></div></div>
+<div class="lg"><span><i style="background:var(--ok)"></i>In stock ${st.ok}</span><span><i style="background:var(--wn)"></i>Low ${st.low}</span><span><i style="background:var(--ln)"></i>Empty ${st.zero}</span><span><i style="background:var(--bad)"></i>Below zero ${st.neg}</span></div></div>
 <div class="card"><h3>Stock moving in and out</h3><p>14 days to ${esc(days[13])}: <b class="in">+${ti} in</b>, <b class="out">−${to} out</b></p><svg viewBox="0 0 280 92" width="100%" role="img" aria-label="Daily stock in and out">${bars}<line x1="0" x2="280" y1="74.5" y2="74.5" stroke="var(--ln)"/><text x="2" y="87" font-size="9" fill="var(--mu)">${esc(days[0].slice(5))}</text><text x="278" y="87" font-size="9" text-anchor="end" fill="var(--mu)">${esc(days[13].slice(5))}</text></svg></div>
 <div class="card"><h3>Best sellers (all time)</h3>${top.length?top.map(([k,v])=>`<div class="tp"><span>${esc(nm[k]||k)}</span><div style="width:${Math.max(4,v/tmx*45)}%"></div><b>${v}</b></div>`).join(''):'<p>Nothing sold yet.</p>'}</div>
 <div class="card"><h3>Needs attention</h3>${need.length?need.map(p=>{const s=stock(p.pid);return `<div class="row ${status(p)}" data-p="${esc(p.pid)}"><div class="n"><b>${esc(p.name)}</b><small>${s<0?'Below zero: set the real count':s===0?'Empty':'Low'}</small></div><div class="q ${s<0?'neg':''}">${s}</div></div>`}).join(''):'<p>Everything is in stock.</p>'}</div>`}
@@ -167,6 +184,24 @@ for(let i=0;i<rows.length;i++){const v=rows[i].querySelector('.ri').value.trim()
 if(!out.length){toast('Add at least one item');return}const pt=$('epy').value.trim();
 if(ty==='out'){if(!pt&&!confirm('No party name entered. Save without a party?'))return;const sum={};out.forEach(([p,q])=>sum[p.pid]=(sum[p.pid]||0)+q);if(Object.keys(sum).some(k=>sum[k]>stock(k))&&!confirm('Some items have less stock than you are taking out. Save anyway?'))return}
 const d=$('edt').value||today(),note=$('enote').value;out.forEach(([p,q])=>D.t.push({id:Date.now()+Math.random(),date:d,pid:p.pid,type:ty,qty:q,note,party:ty==='out'?pt:''}));save();close_();render();toast(out.length+(out.length>1?' entries':' entry')+' saved')}}
+const PALS=[['brick','Brick','#a63d2a'],['ocean','Ocean','#0b6e99'],['forest','Forest','#2f7d4f'],['violet','Violet','#6d4bc3'],['sunset','Sunset','#c2610c'],['slate','Slate','#334155']];
+let UI={pal:'brick',mode:'auto'},IP=null;try{UI={...UI,...JSON.parse(localStorage.getItem('sb-ui')||'{}')}}catch(e){}
+function sv(){try{localStorage.setItem('sb-ui',JSON.stringify(UI))}catch(e){}}
+function applyUI(){const dk=UI.mode==='dark'||(UI.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),h=document.documentElement;h.dataset.pal=UI.pal;h.dataset.theme=dk?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(h).getPropertyValue('--bg').trim()||'#f1efec'}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(UI.mode==='auto')applyUI()})}catch(e){}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e});
+function settings(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+open_(`<div class="ph"><h2>Theme and app</h2><button id="sx" aria-label="Close">✕</button></div><label>Mode</label><div class="g3" id="sm">${[['light','☀ Light'],['dark','☾ Dark'],['auto','Auto']].map(([m,t])=>`<button data-m="${m}" class="${UI.mode===m?'p':''}">${t}</button>`).join('')}</div><label>Colour theme</label><div class="pal" id="sp">${PALS.map(([k,n,c])=>`<button data-p2="${k}" class="${UI.pal===k?'on':''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+<label>Install on your phone</label>${sa?'<p class="sub">The app is already installed.</p>':IP?'<button class="p" id="si" style="width:100%">Install app</button>':'<p class="sub">Android (Chrome): menu ⋮, then Install app.<br>iPhone (Safari): Share, then Add to Home Screen.</p>'}`);
+$('sx').onclick=close_;$('sm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){UI.mode=b.dataset.m;sv();applyUI();settings()}};$('sp').onclick=e=>{const b=e.target.closest('[data-p2]');if(b){UI.pal=b.dataset.p2;sv();applyUI();settings()}};if($('si'))$('si').onclick=()=>{IP.prompt();IP=null;close_()}}
+function listPop(k){const T={p:'All items',l:'Low or empty',v:'Stock value'};let R=D.p.map(p=>({p,s:stock(p.pid),st:status(p)}));
+if(k==='l')R=R.filter(r=>r.st!=='ok').sort((a,b)=>a.s-b.s);else if(k==='v')R=R.filter(r=>r.s>0).sort((a,b)=>b.s*b.p.buy-a.s*a.p.buy);
+const tot=R.reduce((a,r)=>a+Math.max(r.s,0)*r.p.buy,0),inr=n=>Math.round(n).toLocaleString('en-IN');
+open_(`<div class="ph"><h2>${T[k]} <small>(${R.length})</small></h2><button id="lx" aria-label="Close">✕</button></div>${k==='v'?`<div class="card" style="margin:10px 0 0"><p>Total stock value at buy rate</p><b style="font-size:26px">₹${inr(tot)}</b></div>`:''}<input id="lq" type="search" placeholder="Search in this list" style="margin:10px 0"><div id="lr"></div>`);
+const draw=()=>{const q=$('lq').value.toLowerCase();$('lr').innerHTML=R.filter(r=>(r.p.name+r.p.pid).toLowerCase().includes(q)).map(r=>`<div class="row ${r.st==='ok'?'':r.st}" data-pp="${esc(r.p.pid)}"><div class="n"><b>${esc(r.p.name)}</b><small>${k==='v'?r.s+' × ₹'+r.p.buy:esc(r.p.pid)}</small></div><div class="q ${r.st==='neg'?'neg':''}">${k==='v'?'₹'+inr(r.s*r.p.buy):r.s}<small>${k==='v'?'':'₹'+r.p.buy}</small></div></div>`).join('')||'<div class="empty">Nothing here.</div>'};
+draw();$('lq').oninput=draw;$('lx').onclick=close_;$('lr').onclick=e=>{const r=e.target.closest('[data-pp]');if(r)prod(r.dataset.pp)}}
+document.querySelector('.sum').onclick=e=>{const b=e.target.closest('[data-k]');if(b)listPop(b.dataset.k)};$('gear').onclick=settings;
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function confirmDel(pid){const p=D.p.find(x=>x.pid===pid),n=D.t.filter(x=>x.pid===pid).length;
 open_(`<h2 style="margin:0">Delete this item?</h2><p class="sub" style="margin-top:8px"><b>${esc(p.name)}</b> will be removed${n?' together with its '+n+' stock entries':''}. This cannot be undone.</p><div class="g"><button id="dn">Cancel</button><button class="p" id="dy" style="background:var(--wn);border-color:var(--wn)">Yes, delete</button></div>`);
 $('dn').onclick=()=>prod(pid);$('dy').onclick=()=>{D.p=D.p.filter(x=>x.pid!==pid);D.t=D.t.filter(x=>x.pid!==pid);save();close_();render();toast('Item deleted')}}
@@ -222,6 +257,6 @@ const er=()=>sy('Cloud database unavailable. '+off);
 DB.doc('stock/main').onSnapshot(s=>{RM['stock/main']=s.exists?canon(s.data()):null;if(!f1){f1=1;tick()}else chk()},er);
 DB.collection('tx').onSnapshot(q=>{q.docs.forEach(d=>RM['tx/'+d.id]=canon(d.data()));if(!f2){f2=1;tick()}else chk()},er)}catch(e){sy(off)}}
 function start(){if(!D.p.length)D.p=parseProducts(SEED);if(!D.seeded){if(TXSEED)importTx(TXSEED);D.seeded=1}save();setTab('d')}
-load();if(D.p.length)start();else{let done=0;const go=()=>{if(!done){done=1;start()}};setTimeout(go,1500);idb(db=>{try{const g=db.transaction('s').objectStore('s').get('d');g.onsuccess=()=>{try{if(g.result&&!done)D=JSON.parse(g.result)}catch(e){}go()};g.onerror=go}catch(e){go()}})}
+applyUI();load();if(D.p.length)start();else{let done=0;const go=()=>{if(!done){done=1;start()}};setTimeout(go,1500);idb(db=>{try{const g=db.transaction('s').objectStore('s').get('d');g.onsuccess=()=>{try{if(g.result&&!done)D=JSON.parse(g.result)}catch(e){}go()};g.onerror=go}catch(e){go()}})}
 connect();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script></body></html>
